@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Excellence Education Center Uganda | Nursery to University & Executive Education{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow">Kampala, Uganda · Est. Excellence Since 2005</p>
+    <h1>A Premier Education Journey<br>from <span>Nursery to University</span></h1>
+    <p class="hero-sub">Excellence Education Center Uganda delivers world-class learning for every
+      stage of life — nursery, primary, secondary, tertiary, university pathways, adult education,
+      and bespoke executive career institutes for high net-worth professionals and families.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('admissions') }}" class="btn btn-primary">Apply for Admission</a>
+      <a href="{{ url_for('programs') }}" class="btn btn-ghost">Explore Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>20+</strong><span>Years of Excellence</span></div>
+      <div><strong>7</strong><span>Education Levels</span></div>
+      <div><strong>5,000+</strong><span>Alumni Worldwide</span></div>
+      <div><strong>98%</strong><span>Placement Success</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Every Level, One Standard of Excellence</h2>
+    <p class="section-sub">From your child's first day at nursery to executive leadership programs
+      for seasoned professionals, we design pathways tailored to every stage of ambition.</p>
+    <div class="program-grid">
+      {% for p in programs %}
+      <a href="{{ url_for('program_detail', slug=p.slug) }}" class="program-card">
+        <span class="program-icon">{{ p.icon }}</span>
+        <h3>{{ p.title }}</h3>
+        <p class="program-age">{{ p.age }}</p>
+        <p>{{ p.summary }}</p>
+        <span class="program-link">Learn more →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container why-grid">
+    <div>
+      <h2 class="section-title">Why Distinguished Families Choose Us</h2>
+      <ul class="why-list">
+        <li>🏆 Consistently top-ranked UNEB & professional exam results</li>
+        <li>🌍 International partnerships and university placement network</li>
+        <li>👨‍🏫 Highly qualified, vetted educators and executive mentors</li>
+        <li>🔒 Secure, modern campuses with premium learning facilities</li>
+        <li>💼 Dedicated concierge admissions & career advisory service</li>
+      </ul>
+      <a href="{{ url_for('about') }}" class="btn btn-primary">More About Us</a>
+    </div>
+    <div class="testimonial">
+      <p>"Excellence Education Center guided our daughter from kindergarten through to her
+      university placement abroad — and later enrolled me in their Executive Leadership
+      program. Truly a one-family, one-institution experience."</p>
+      <strong>— A Parent & Executive Alumnus</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container cta-inner">
+    <h2>Ready to Begin the Excellence Journey?</h2>
+    <p>Book a private consultation with our admissions team today.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Enquire Now</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Admissions | Excellence Education Center Uganda{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Admissions</p>
+    <h1>Join the Excellence Family</h1>
+    <p class="hero-sub">A simple, guided admissions process for every level — from nursery
+      enrolment to executive institute applications.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Enquire</h3>
+        <p>Submit an enquiry form or contact our admissions office with your program of interest.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Consultation</h3>
+        <p>Meet our admissions counsellors for a personalised placement and requirements review.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Assessment</h3>
+        <p>Learners undertake a short placement assessment or interview appropriate to their level.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3>Enrolment</h3>
+        <p>Complete registration, fees payment and orientation to officially join Excellence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Requirements by Level</h2>
+    <div class="program-grid">
+      {% for p in programs %}
+      <div class="program-card static">
+        <span class="program-icon">{{ p.icon }}</span>
+        <h3>{{ p.title }}</h3>
+        <p class="program-age">{{ p.age }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cta-inner" style="margin-top:2.5rem;">
+      <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Start Your Application</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

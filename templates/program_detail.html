@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} | Excellence Education Center Uganda{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><a href="{{ url_for('programs') }}" class="back-link">← All Programs</a></p>
+    <h1>{{ program.icon }} {{ program.title }}</h1>
+    <p class="hero-sub">{{ program.age }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-grid">
+    <div>
+      <h2 class="section-title">Overview</h2>
+      <p>{{ program.summary }}</p>
+      <h3>Program Highlights</h3>
+      <ul class="why-list">
+        {% for h in program.highlights %}
+        <li>✔️ {{ h }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>Interested in {{ program.title }}?</h3>
+      <p>Speak with our admissions team to learn about entry requirements, fees and schedules.</p>
+      <a href="{{ url_for('contact') }}?program={{ program.slug }}" class="btn btn-primary">Enquire About This Program</a>
+      <a href="{{ url_for('admissions') }}" class="btn btn-ghost">Admission Requirements</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

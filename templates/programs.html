@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Programs | Excellence Education Center Uganda{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Our Programs</p>
+    <h1>Education Pathways for Every Stage of Life</h1>
+    <p class="hero-sub">From nursery play-based learning to executive institutes for high
+      net-worth professionals, discover the pathway that fits your ambitions.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="program-grid">
+      {% for p in programs %}
+      <a href="{{ url_for('program_detail', slug=p.slug) }}" class="program-card">
+        <span class="program-icon">{{ p.icon }}</span>
+        <h3>{{ p.title }}</h3>
+        <p class="program-age">{{ p.age }}</p>
+        <p>{{ p.summary }}</p>
+        <span class="program-link">View details →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
